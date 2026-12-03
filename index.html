@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- SweetAlert2 CDN -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <!-- Google Fonts: Be Vietnam Pro & Montserrat với đầy đủ Unicode tiếng Việt -->
+    <!-- Google Fonts: Be Vietnam Pro & Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -19,16 +19,30 @@
             font-family: 'Be Vietnam Pro', sans-serif;
             background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
             min-height: 100vh;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
         }
 
         h1, .heading-font {
             font-family: 'Montserrat', 'Be Vietnam Pro', sans-serif;
         }
 
+        /* Cho phép nhập liệu trong các ô input đăng nhập */
+        input {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
         /* Card container shadow & depth */
         .app-card {
             transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        .app-card.unlocked {
+            cursor: pointer;
         }
 
         .app-card.unlocked:hover {
@@ -55,22 +69,16 @@
             border-top: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .image-container {
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-
         .responsive-img {
             max-width: 100%;
             height: auto;
             display: block;
+            pointer-events: none;
+            -webkit-user-drag: none;
         }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between p-4 sm:p-6 md:p-10 text-white min-h-screen relative">
+<body oncontextmenu="return false;" ondragstart="return false;" class="flex flex-col items-center justify-between p-4 sm:p-6 md:p-10 text-white min-h-screen relative">
 
     <!-- Top Bar: Nút Đăng nhập / Trạng thái -->
     <div class="w-full max-w-6xl flex justify-between items-center mb-4">
@@ -95,17 +103,17 @@
         </p>
     </header>
 
-    <!-- Main Grid Container -->
+    <!-- Main Grid Container: Tuyệt đối không chứa URL trực tiếp trong HTML -->
     <main class="w-full max-w-6xl grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
 
         <!-- CARD 1: THI ĐẤU VÕ THUẬT -->
-        <div onclick="handleCardClick('https://chamdiemv12-97475.web.app')" 
+        <div data-app="thi_dau" onclick="openProtectedApp('thi_dau')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-blue-500 via-blue-600 to-blue-900">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/1.png" alt="Hình ảnh 1" class="responsive-img">
+                <img src="assets/images/1.png" alt="Thi đấu võ thuật" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-user-ninja text-lg sm:text-xl text-white"></i>
@@ -114,13 +122,13 @@
         </div>
 
         <!-- CARD 2: CHẤM THI LÊN ĐAI -->
-        <div onclick="handleCardClick('thongbao.html')"
+        <div data-app="len_dai" onclick="openProtectedApp('len_dai')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-amber-400 via-amber-500 to-amber-700">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/2.png" alt="Hình ảnh 2" class="responsive-img">
+                <img src="assets/images/2.png" alt="Chấm thi lên đai" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-ribbon text-lg sm:text-xl text-yellow-300"></i>
@@ -129,13 +137,13 @@
         </div>
 
         <!-- CARD 3: CHẤM THI ĐẲNG -->
-        <div onclick="handleCardClick('https://chamthilendai.web.app')"
+        <div data-app="thi_dang" onclick="openProtectedApp('thi_dang')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-emerald-500 via-emerald-600 to-emerald-900">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/3.png" alt="Hình ảnh 3" class="responsive-img">
+                <img src="assets/images/3.png" alt="Chấm thi đẳng" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-vest text-lg sm:text-xl text-white"></i>
@@ -144,13 +152,13 @@
         </div>
 
         <!-- CARD 4: CHẤM THI QUYỀN -->
-        <div onclick="handleCardClick('thongbao.html')"
+        <div data-app="thi_quyen" onclick="openProtectedApp('thi_quyen')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-purple-600 via-purple-700 to-indigo-950">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/4.png" alt="Hình ảnh 4" class="responsive-img">
+                <img src="assets/images/4.png" alt="Chấm thi quyền" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-child-reaching text-lg sm:text-xl text-purple-300"></i>
@@ -159,13 +167,13 @@
         </div>
 
         <!-- CARD 5: SƠ ĐỒ ĐIỆN TỬ -->
-        <div onclick="handleCardClick('https://chamthi-2027.web.app')"
+        <div data-app="so_do" onclick="openProtectedApp('so_do')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-blue-700 via-blue-900 to-indigo-950">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/5.png" alt="Hình ảnh 5" class="responsive-img">
+                <img src="assets/images/5.png" alt="Sơ đồ điện tử" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-microchip text-lg sm:text-xl text-blue-300"></i>
@@ -174,13 +182,13 @@
         </div>
 
         <!-- CARD 6: BỐC THĂM SCHEMA -->
-        <div onclick="handleCardClick('https://tkdcore.github.io/boctham/')"
+        <div data-app="boc_tham" onclick="openProtectedApp('boc_tham')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-teal-400 via-teal-600 to-teal-900">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/6.png" alt="Hình ảnh 6" class="responsive-img">
+                <img src="assets/images/6.png" alt="Bốc thăm Schema" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-users text-lg sm:text-xl text-teal-200"></i>
@@ -189,13 +197,13 @@
         </div>
 
         <!-- CARD 7: VÕ ĐƯỜNG / HỌC VIỆN -->
-        <div onclick="handleCardClick('https://voduongmaiviet.github.io/')"
+        <div data-app="vo_duong" onclick="openProtectedApp('vo_duong')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-sky-500 via-blue-700 to-indigo-950">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-3 pb-16">
-                <img src="assets/images/7.png" alt="Hình ảnh 7" class="responsive-img">
+                <img src="assets/images/7.png" alt="Võ đường / Học viện" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-house-chimney text-lg sm:text-xl text-sky-300"></i>
@@ -204,13 +212,13 @@
         </div>
 
         <!-- CARD 8: LIÊN HỆ -->
-        <div onclick="handleCardClick('https://zalo.me/0937551868')"
+        <div data-app="lien_he" onclick="openProtectedApp('lien_he')"
            class="app-card locked relative aspect-square rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden flex flex-col justify-between card-inner-border group bg-gradient-to-b from-orange-400 via-orange-500 to-red-600">
             <div class="absolute top-3 right-3 z-20 bg-black/60 text-amber-400 w-8 h-8 rounded-full flex items-center justify-center text-sm lock-icon">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <div class="absolute inset-0 flex items-center justify-center p-4 pb-16">
-                <img src="assets/images/8.png" alt="Hình ảnh 8" class="responsive-img">
+                <img src="assets/images/8.png" alt="Liên hệ" class="responsive-img">
             </div>
             <div class="label-banner relative z-10 w-full py-3.5 px-3 flex items-center justify-center gap-2 mt-auto">
                 <i class="fa-solid fa-comment-dots text-lg sm:text-xl text-white"></i>
@@ -222,22 +230,22 @@
 
     <!-- Modal Đăng nhập -->
     <div id="login-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
-        <div class="bg-slate-900 border border-slate-700 p-6 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl relative">
+        <div class="bg-slate-900 border border-slate-700 p-6 sm:p-8 rounded-3xl w-full max-w-md shadow-2xl relative mx-4">
             <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <h2 class="text-xl sm:text-2xl font-black text-white mb-2 uppercase tracking-wide">Đăng nhập</h2>
-            <p class="text-xs text-slate-400 mb-6">Nhập tài khoản và mật khẩu</p>
-            
+            <p class="text-xs text-slate-400 mb-6">Nhập tài khoản và mật khẩu quản trị hệ thống</p>
+
             <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Tài khoản</label>
-                    <input type="text" id="username" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500">
+                    <input type="text" id="username" autocomplete="username" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1">Mật khẩu</label>
                     <div class="relative">
-                        <input type="password" id="password" required class="w-full bg-slate-800 border border-slate-700 rounded-xl pl-4 pr-10 py-3 text-white text-sm focus:outline-none focus:border-blue-500">
+                        <input type="password" id="password" autocomplete="current-password" required class="w-full bg-slate-800 border border-slate-700 rounded-xl pl-4 pr-10 py-3 text-white text-sm focus:outline-none focus:border-blue-500">
                         <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white focus:outline-none">
                             <i id="toggle-password-icon" class="fa-solid fa-eye"></i>
                         </button>
@@ -256,7 +264,7 @@
         &copy; 2026 Taekwondo Management System. All rights reserved.
     </footer>
 
-    <!-- Liên kết tới Backend script.js -->
-    <script src="script.js"></script>
+    <!-- Kết nối tới script.js dạng ES Module -->
+    <script type="module" src="script.js"></script>
 </body>
 </html>
